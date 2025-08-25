@@ -1,0 +1,447 @@
+-- Load Rayfield UI Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- Main Window
+local Window = Rayfield:CreateWindow({
+   Name = "MONARCH HUB",
+   Icon = 0,
+   LoadingTitle = "Rayfield Interface Suite",
+   LoadingSubtitle = "by SEN",
+   ShowText = "MONARCH HUB",
+   Theme = "Default",
+   ToggleUIKeybind = "K",
+
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false,
+
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = "Monarch hub",
+      FileName = "Monarch HUB"
+   },
+
+   Discord = {
+      Enabled = true,
+      Invite = "BFqBUDxC",
+      RememberJoins = true
+   },
+
+   KeySystem = false,
+   KeySettings = {
+      Title = "Untitled",
+      Subtitle = "Key System",
+      Note = "No method of obtaining the key is provided",
+      FileName = "Key",
+      SaveKey = true,
+      GrabKeyFromSite = false,
+      Key = {"Hello"}
+   }
+})
+
+--// Home Tab
+local Home = Window:CreateTab("Home", 4483362458)
+
+Rayfield:Notify({
+   Title = "Follow us on Discord",
+   Content = "Need help? Join our Discord server for support and updates!",
+   Duration = 6.5,
+   Image = 4483362458,
+})
+
+Home:CreateButton({
+   Name = "Discord Server",
+   Icon = 4483362458,
+   Callback = function()
+        Rayfield:Notify({
+             Title = "Discord Server",
+             Content = "Join our Discord server for support and updates!",
+             Duration = 6.5,
+             Image = 4483362458,
+        })
+        setclipboard("https://discord.gg/BFqBUDxC")
+   end,
+})
+
+Home:CreateButton({
+   Name = "TikTok",
+   Icon = 4483362458,
+   Callback = function()
+        Rayfield:Notify({
+             Title = "TikTok",
+             Content = "Follow us on TikTok for more updates!",
+             Duration = 6.5,
+             Image = 4483362458,
+        })
+        setclipboard("https://www.tiktok.com/@gag_dark_spawnners")
+   end,
+})
+
+--// Scripts Tab
+local ScriptsTab = Window:CreateTab("SCRIPTS", 4483362458)
+
+ScriptsTab:CreateButton({
+   Name = "Thunder Hub",
+   Icon = 4483362458,
+   Callback = function()
+        Rayfield:Notify({
+             Title = "Thunder Hub",
+             Content = "Loading Thunder Hub script...",
+             Duration = 6.5,
+             Image = 4483362458,
+        })
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/ThundarZ/Welcome/refs/heads/main/Main/GaG/Main.lua'))()
+   end,
+})
+
+ScriptsTab:CreateButton({
+   Name = "NO LAG",
+   Icon = 4483362458,
+   Callback = function()
+        Rayfield:Notify({
+             Title = "NO LAG",
+             Content = "Loading NO LAG Hub script...",
+             Duration = 6.5,
+             Image = 4483362458,
+        })
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/NoLag-id/No-Lag-HUB/refs/heads/main/Loader/Main.lua"))()
+   end,
+})
+
+ScriptsTab:CreateButton({
+   Name = "LIMIT HUB",
+   Icon = 4483362458,
+   Callback = function()
+        Rayfield:Notify({
+             Title = "LIMIT HUB",
+             Content = "Loading LIMIT HUB script...",
+             Duration = 6.5,
+             Image = 4483362458,
+        })
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/FakeModz/LimitHub/refs/heads/main/LimitHub_Luarmor_E.lua'))()
+   end,
+})
+
+ScriptsTab:CreateButton({
+   Name = "Spawner",
+   Icon = 4483362458,
+   Callback = function()
+        Rayfield:Notify({
+             Title = "Spawner",
+             Content = "Loading Spawner script...",
+             Duration = 6.5,
+             Image = 4483362458,
+        })
+        local Spawner = loadstring(game:HttpGet("https://gitlab.com/darkiedarkie/dark/-/raw/main/Spawner.lua"))()
+        Spawner.Load()
+   end,
+})
+
+--// Misc Tab
+local MiscTab = Window:CreateTab("Misc", 4483362458)
+
+-- FPS Counter
+local fpsGui = Instance.new("ScreenGui")
+fpsGui.Name = "FPSGui"
+fpsGui.ResetOnSpawn = false
+fpsGui.Enabled = false
+
+local fpsLabel = Instance.new("TextLabel")
+fpsLabel.Size = UDim2.new(0, 120, 0, 36)
+fpsLabel.Position = UDim2.new(0, 10, 0, 10)
+fpsLabel.BackgroundTransparency = 0.2
+fpsLabel.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+fpsLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+fpsLabel.Font = Enum.Font.GothamBold
+fpsLabel.TextSize = 22
+fpsLabel.Text = "FPS: 0"
+fpsLabel.Parent = fpsGui
+
+fpsGui.Parent = game:GetService("CoreGui")
+
+local showFPS = false
+local lastTime = tick()
+local frames = 0
+
+spawn(function()
+    while true do
+        if showFPS then
+            frames = frames + 1 -- compatibility fix (no +=)
+            local now = tick()
+            if now - lastTime >= 1 then
+                fpsLabel.Text = "FPS: " .. tostring(frames)
+                frames = 0
+                lastTime = now
+            end
+        end
+        wait() -- broader compatibility than task.wait()
+    end
+end)
+
+MiscTab:CreateToggle({
+    Name = "Show FPS Counter",
+    CurrentValue = false,
+    Callback = function(Value)
+        showFPS = Value
+        fpsGui.Enabled = Value
+    end,
+})
+
+--// Server Tab
+local ServerTab = Window:CreateTab("Server", 4483362458)
+
+ServerTab:CreateButton({
+    Name = "Rejoin Server",
+    Icon = 4483362458,
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Rejoining...",
+            Content = "You are being rejoined to the current server.",
+            Duration = 4,
+            Image = 4483362458,
+        })
+        game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId, game.Players.LocalPlayer)
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "Hop Server (Lowest Player)",
+    Icon = 4483362458,
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Server Hopping...",
+            Content = "Searching for a low player server...",
+            Duration = 4,
+            Image = 4483362458,
+        })
+
+        local HttpService = game:GetService("HttpService")
+        local TeleportService = game:GetService("TeleportService")
+        local Players = game:GetService("Players")
+        local PlaceId = game.PlaceId
+        local LocalPlayer = Players.LocalPlayer
+
+        local lowestPlayers = math.huge
+        local bestServerId = nil
+        local cursor = ""
+
+        while true do
+            local url = "https://games.roblox.com/v1/games/" .. PlaceId .. "/servers/Public?sortOrder=2&limit=100"
+            if cursor ~= "" then
+                url = url .. "&cursor=" .. cursor
+            end
+
+            local success, response = pcall(function()
+                return HttpService:JSONDecode(game:HttpGet(url))
+            end)
+
+            if success and response and response.data then
+                for _, server in ipairs(response.data) do
+                    if server.playing < server.maxPlayers and server.id ~= game.JobId then
+                        if server.playing < lowestPlayers then
+                            lowestPlayers = server.playing
+                            bestServerId = server.id
+                        end
+                    end
+                end
+                if response.nextPageCursor then
+                    cursor = response.nextPageCursor
+                else
+                    break
+                end
+            else
+                break
+            end
+        end
+
+        if bestServerId then
+            TeleportService:TeleportToPlaceInstance(PlaceId, bestServerId, LocalPlayer)
+        else
+            Rayfield:Notify({
+                Title = "Server Hop Failed",
+                Content = "No suitable server found.",
+                Duration = 4,
+                Image = 4483362458,
+            })
+        end
+    end,
+})
+
+--// Movement Tab
+local MovementTab = Window:CreateTab("Movement", 4483362458)
+
+MovementTab:CreateSlider({
+    Name = "Walk Speed",
+    Range = {16, 100},
+    Increment = 1,
+    CurrentValue = 16,
+    Callback = function(Value)
+        local char = game.Players.LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum then hum.WalkSpeed = Value end
+    end,
+})
+
+MovementTab:CreateSlider({
+    Name = "Jump Power",
+    Range = {50, 200},
+    Increment = 1,
+    CurrentValue = 50,
+    Callback = function(Value)
+        local char = game.Players.LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum then hum.JumpPower = Value end
+    end,
+})
+
+-- Infinite Jump
+local infJumpEnabled = false
+local infJumpConn
+MovementTab:CreateToggle({
+    Name = "Infinite Jump",
+    CurrentValue = false,
+    Callback = function(Value)
+        infJumpEnabled = Value
+        if infJumpConn then infJumpConn:Disconnect() end
+        if Value then
+            infJumpConn = game:GetService("UserInputService").JumpRequest:Connect(function()
+                local char = game.Players.LocalPlayer.Character
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                if infJumpEnabled and hum then
+                    hum:ChangeState("Jumping")
+                end
+            end)
+        end
+    end,
+})
+
+-- No Clip
+local noclipEnabled = false
+local noclipConn
+MovementTab:CreateToggle({
+    Name = "No Clip",
+    CurrentValue = false,
+    Callback = function(Value)
+        noclipEnabled = Value
+        if noclipConn then noclipConn:Disconnect() end
+        if Value then
+            noclipConn = game:GetService("RunService").Stepped:Connect(function()
+                if noclipEnabled then
+                    local char = game.Players.LocalPlayer.Character
+                    if char then
+                        for _, v in pairs(char:GetDescendants()) do
+                            if v:IsA("BasePart") then
+                                v.CanCollide = false
+                            end
+                        end
+                    end
+                end
+            end)
+        else
+            local char = game.Players.LocalPlayer.Character
+            if char then
+                for _, v in pairs(char:GetDescendants()) do
+                    if v:IsA("BasePart") then
+                        v.CanCollide = true
+                    end
+                end
+            end
+        end
+    end,
+})
+
+--// Visual Tab
+local VisualTab = Window:CreateTab("Visual", 4483362458)
+
+-- Full Bright
+local fullBrightEnabled = false
+local lighting = game:GetService("Lighting")
+local oldBrightness, oldAmbient, oldTimeOfDay
+
+VisualTab:CreateToggle({
+    Name = "Full Bright",
+    CurrentValue = false,
+    Callback = function(Value)
+        fullBrightEnabled = Value
+        if Value then
+            oldBrightness = lighting.Brightness
+            oldAmbient = lighting.Ambient
+            oldTimeOfDay = lighting.TimeOfDay
+            lighting.Brightness = 2
+            lighting.Ambient = Color3.new(1, 1, 1)
+            lighting.TimeOfDay = "14:00:00"
+        else
+            if oldBrightness then lighting.Brightness = oldBrightness end
+            if oldAmbient then lighting.Ambient = oldAmbient end
+            if oldTimeOfDay then lighting.TimeOfDay = oldTimeOfDay end
+        end
+    end,
+})
+
+-- ESP Player
+local espEnabled = false
+local espObjects = {}
+
+local function createESP(player)
+    if player == game.Players.LocalPlayer then return end
+    if espObjects[player] then return end
+    local BillboardGui = Instance.new("BillboardGui")
+    BillboardGui.Name = "ESP"
+    BillboardGui.Adornee = player.Character and player.Character:FindFirstChild("Head")
+    BillboardGui.Size = UDim2.new(0, 100, 0, 40)
+    BillboardGui.AlwaysOnTop = true
+
+    local TextLabel = Instance.new("TextLabel", BillboardGui)
+    TextLabel.Size = UDim2.new(1, 0, 1, 0)
+    TextLabel.BackgroundTransparency = 1
+    TextLabel.Text = player.Name
+    TextLabel.TextColor3 = Color3.new(1, 0, 0)
+    TextLabel.TextStrokeTransparency = 0.5
+    TextLabel.Font = Enum.Font.GothamBold
+    TextLabel.TextSize = 16
+
+    if player.Character and player.Character:FindFirstChild("Head") then
+        BillboardGui.Parent = player.Character.Head
+        espObjects[player] = BillboardGui
+    end
+end
+
+local function removeESP(player)
+    if espObjects[player] then
+        espObjects[player]:Destroy()
+        espObjects[player] = nil
+    end
+end
+
+VisualTab:CreateToggle({
+    Name = "ESP Player",
+    CurrentValue = false,
+    Callback = function(Value)
+        espEnabled = Value
+        if Value then
+            for _, player in ipairs(game.Players:GetPlayers()) do
+                if player.Character and player.Character:FindFirstChild("Head") then
+                    createESP(player)
+                end
+            end
+            game.Players.PlayerAdded:Connect(function(player)
+                player.CharacterAdded:Connect(function()
+                    if espEnabled then
+                        wait(1)
+                        createESP(player)
+                    end
+                end)
+            end)
+            game.Players.PlayerRemoving:Connect(function(player)
+                removeESP(player)
+            end)
+        else
+            for player, _ in pairs(espObjects) do
+                removeESP(player)
+            end
+            espObjects = {}
+        end
+    end,
+})
+
+-- Load Configurations
+Rayfield:LoadConfiguration()
